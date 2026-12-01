@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo List</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            border-bottom: 2px solid #ccc;
+            margin-bottom: 100px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: normal;
+        }
+
+        .todo-container {
+            width: 80%;
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            border: 2px solid #333;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .todo-container h2 {
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .todo-item {
+            border: 2px solid #555;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 22px;
+            text-align: left;
+        }
+
+        .todo-item input {
+            margin-right: 10px;
+        }
+
+        .edit-btn {
+            padding: 12px 30px;
+            font-size: 20px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 2px solid #333;
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        @media (max-width: 600px) {
+            .todo-container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            header {
+                margin-bottom: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>My Todo List</h1>
+    </header>
+
+    <div class="todo-container">
+
+        <h2>All Todos</h2>
+
+        <div id="todo-list">
+            <div class="todo-item">
+                <span>a. Learn Javascript</span>
+            </div>
+
+            <div class="todo-item">
+                <span>b. Study CSS</span>
+            </div>
+
+            <div class="todo-item">
+                <span>c. Design HTML</span>
+            </div>
+        </div>
+
+        <button class="edit-btn" onclick="editTodos()">
+            Edit
+        </button>
+
+    </div>
+
+    <button class="add-btn" onclick="addTodo()">+</button>
+
+    <script>
+        let editing = false;
+
+        function editTodos() {
+            const items = document.querySelectorAll(".todo-item");
+
+            editing = !editing;
+
+            items.forEach(item => {
+                const span = item.querySelector("span");
+
+                if (editing) {
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.value = span.textContent;
+
+                    item.replaceChild(input, span);
+                } else {
+                    const input = item.querySelector("input");
+                    const span = document.createElement("span");
+
+                    span.textContent = input.value;
+                    item.replaceChild(span, input);
+                }
+            });
+
+            document.querySelector(".edit-btn").textContent =
+                editing ? "Save" : "Edit";
+        }
+
+        function addTodo() {
+            const list = document.getElementById("todo-list");
+
+            const item = document.createElement("div");
+            item.className = "todo-item";
+
+            const span = document.createElement("span");
+            span.textContent = "New Todo";
+
+            item.appendChild(span);
+            list.appendChild(item);
+        }
+    </script>
+
+</body>
+</html>

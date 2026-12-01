@@ -1,0 +1,40 @@
+
+ *{
+
+  padding: 0;
+    margin: 0;
+ }
+#navbar{
+    height: 60px;
+    background-color: black;
+    border: 1px solid red;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 150px;
+font-size: 25px;
+}
+#navbar.logo{
+    display: flex;
+    gap: 10px;
+      width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+#container{
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 150px;
+    align-items: center;
+    height: calc(100vh - 60px);
+}
+#title{
+    font-size: 130px;
+    font-weight: bold;
+}
+#title span{
+    color: blue;
+
+
+
